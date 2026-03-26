@@ -1,0 +1,127 @@
+
+1) Const y Let (Block Scope)
+2) Arrow Functions
+3) Modules (Imports and Exports)
+4) Template Literals
+5) Classes (Constructor, Super, Setters and Getters)
+6) Default Parameters
+7) The Spread Operator
+8) Destructuring
+9) Rest Operator 
+10) map(), filter(), find(), reduce() para Arrays
+11) Promesas, Async/Await
+*/
+
+//1) Const y Let (Block Scope)
+
+let miNombre = 'Lean';
+const miApellido = 'Amaro';
+miNombre = 'Robert';
+//miApellido = 'Berenjena' //no se puede por ser const
+
+//2) Arrow Functions
+
+const sumatoria = (a, b) => {
+  return a + b;
+};
+
+console.log('La sumatoria es', sumatoria(10, 5));
+
+const sumatoriaSugarSyntax = (a, b) => a + b;
+
+const saludar = (nombre) => {
+  return 'Hola ' + nombre;
+};
+
+const saludarSugar = (nombre) => 'Hola ' + nombre;
+
+//Tipos de cases
+const camelCase = 'camelCase';
+const uperCamelCase = 'UperCamelCase';
+const loudCase = 'LOUD_CASE';
+
+import miAlumnoEjemplar from '/assets/js/lib.js'
+import { clase } from '/assets/js/lib.js'
+
+console.log(miAlumnoEjemplar, clase)
+
+//4) Template Literals
+
+const nombreCompleto = `Mi nombre es ${miAlumnoEjemplar.nombre} y mi clase ${miAlumnoEjemplar.clase}`
+
+console.log(nombreCompleto)
+
+//5) Classes (Constructor, Super, Setters and Getters)
+
+class Alumno {
+  constructor(name, age) {
+    this.name = name;
+    this.age = age
+  }
+  saludar = () => {
+    return `Hola ${this.name}`
+  }
+}
+
+const robertt = new Alumno('Robert', 16)
+console.log(robertt.name, robertt.saludar())
+
+
+//6) Default Parameters
+
+const saludarFacu = (nombreFacu = 'UMAI') => {
+  return `bienvenidos a prog en ${nombreFacu}`
+}
+
+console.log(saludarFacu('UADE'))
+
+
+//7) The Spread Operator
+//en Array
+const pelis = ['Alien', 'Terminator']
+const todasLasPelis = [...pelis, 'Titanic']
+console.log(todasLasPelis)
+
+//en objetos
+const clima = {
+  ciudad: 'CABA', 
+  temp: 20
+}
+
+const climaHoy = {...clima, fecha: '12/3'}
+console.log(climaHoy)
+
+//8) Destructuring
+
+const miCiudad = clima.ciudad
+const {ciudad, temp } = clima
+
+console.log(ciudad)
+
+const [,,tercerPeli] = todasLasPelis
+console.log(tercerPeli)
+
+//9) Rest Operator
+const [primerPeli, segundaPeli, ...restoDePelis] = todasLasPelis
+console.log(primerPeli, restoDePelis)
+
+const {ciudad: miCiudacita, ...restoDeClaves} = clima
+console.log(restoDeClaves)
+
+console.log([1, 3, 5,10].map(numberito => numberito * 2))
+
+console.log([1, 2,10, 40].filter(numerito => numerito > 1))
+
+console.log([1, 60, 100, 40, 60].find(numerito => numerito === 500))
+
+const alumnos = [
+  {nombre: 'Tincho'}, 
+  {nombre: 'Toto'}
+]
+
+const tincho = alumnos.find(alumno => alumno.nombre === 'Tincho')
+const valores = [20, 40, 50]
+const promedio = valores.reduce((acc, cur)=> acc + cur) / valores.length
+
+
+console.log(promedio)```
